@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+{% for member in member_list %}
+<div class _"row">
+    <div class+"col-lg-8 offset-lg-2">
+        <ul>
+            <li>名前: {{ member.name }}</li>
+            <li>年齢: {{ member.age }}</li>
+            <li>性別: {{ member.gender }}</li>
+            <li>専攻: {{ member.major }}</li>
+        </ul>
+    </div>
+</div>
+
+{% endfor %}
+{% endblock %}

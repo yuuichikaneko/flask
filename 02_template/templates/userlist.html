@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}User List {{ super() }}{% endblock  %}
+
+{% block content %}
+<a href="{{ url_for('index') }}">Indexへ</a>
+        <h1>フィルタリング</h1>
+        <p>最初の人: {{ users | first }}</p>
+        <p>最後の人: {{ users | last }}</p>
+        <p>ソート: {{ users | sort | first }}</p>
+        <p>ランダム: {{ users | random }}</p>
+        <h2>逆順</h2>
+        {% for user in users | reverse %}
+            <li>{{ user | reverse_name }}</li>
+        {% endfor %}
+        <p>{{ users | reverse }}</p>
+        <hr>
+        {% for user in users %}
+            {{ loop.index }}: {{ loop.nextitem }}
+            さんが{{ loop.index }}番目のユーザーです<br>
+        {% endfor %}
+        <ul>
+            {% for user in users %}
+                {% if user=="Taro" %}
+                    <p>Taroさんですね</p>
+                    {% elif user=="Jiro" %} 
+                    <p>Jiroさんですね</p>
+                    {% else %}
+                    <p>どなたでしょうか？</p>         
+                {% endif %}
+                <li>{{ user }}</li>
+            {% endfor %}
+        </ul>
+        {% if is_login %}
+            <p>ログインしています</p>
+        {% else %}
+            <p>ログインしていません</p>
+        {% endif %}
+        {% if "Taro" in users %}
+        <p>Taroは存在します</p>
+        {% endif %}
+{% endblock  %}

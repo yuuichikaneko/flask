@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<p>
+    {{ name }}{{ age }}
+</p>
+<form method="post">
+    {{ form.csrf_token }}
+    {{ form.name.label }}{{ form.name }}
+    {{ form.age.label }}{{ form.age }}
+    {{ form.submit() }}
+</form>
+{% endblock  %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Index {{ super() }}{% endblock  %}
+
+{% block content %}
+{% filter upper %}
+<h1>Hello From Flask, HTML</h1>
+{% endfilter %}
+<h1>{{ "Hello From Flask, HTML" | capitalize }}</h1>
+<h1>{{ "Hello From Flask, HTML" | title }}</h1>
+<p>{{ user   | default("userが存在しません") }}</p>
+<p>{{ "Jinjaについて知りたい方は
+    https://google.com/search?q=jinja
+    を参照してください" | urlize }}</p>
+<p>犬のリンク</p>
+<img src="{{ url_for('static', filename='image/cutedog.jpg') }}" alt="犬の画像">
+
+{% endblock  %}
